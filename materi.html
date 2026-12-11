@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Materi Prodi BK — Ruang BK Universitas Indraprasta PGRI</title>
+    <meta name="description" content="Pusat materi keilmuan Bimbingan dan Konseling (BK) Universitas Indraprasta PGRI: konsep dasar, 12 asas BK, 4 bidang layanan, teknik konseling, kode etik ABKIN, asesmen, dan glosarium istilah BK.">
+    <meta name="theme-color" content="#1F4E43">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Pusat Materi Prodi BK — Cerita BK Unindra">
+    <meta property="og:description" content="Ringkasan modul keilmuan Bimbingan dan Konseling, keterampilan dasar konselor, kode etik ABKIN, serta glosarium istilah BK.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F4E43'/%3E%3Cpath d='M16 25c4.5-3.2 8-6.7 8-11a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 4.3 3.5 7.8 8 11Z' fill='none' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 17v-5M13.5 14.5 16 12l2.5 2.5' fill='none' stroke='%23D9A452' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS Lokal (Offline Build) -->
+    <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="bg-canvas text-ink-900 font-sans antialiased leading-relaxed min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header id="site-header" class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-6xl mx-auto px-5 h-18 flex items-center justify-between gap-4">
+            <a href="index.html#beranda" class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-forest-800 text-canvas flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21c4.5-3.2 8-6.7 8-11a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 4.3 3.5 7.8 8 11Z"/>
+                        <path d="M12 13V8"/>
+                        <path d="M9.5 10.5 12 8l2.5 2.5"/>
+                    </svg>
+                </span>
+                <span class="flex flex-col leading-tight">
+                    <strong class="font-serif text-lg text-forest-900">Cerita BK</strong>
+                    <small class="text-xs text-ink-500">Universitas Indraprasta PGRI</small>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-7" aria-label="Navigasi Utama">
+                <a href="index.html#cek-perasaan" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Cek Kondisi</a>
+                <a href="index.html#layanan" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Layanan</a>
+                <a href="index.html#reservasi" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Jadwal &amp; Janji</a>
+                <a href="materi.html" aria-current="page" class="text-sm font-bold text-forest-800 transition-colors">Materi BK</a>
+                <a href="tentang-kami.html" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Tentang Kami</a>
+                <a href="index.html#faq" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Search, CTA & Mobile Toggle -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" data-open-search aria-label="Buka panel pencarian" title="Cari (Ctrl+K)" class="inline-flex items-center justify-center gap-2 h-10 px-3 rounded-full border border-line-strong bg-white hover:border-forest-800 hover:bg-sage-soft text-ink-700 hover:text-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <span class="hidden sm:inline-block">Cari</span>
+                </button>
+                <a href="index.html#reservasi" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold transition-all hover:-translate-y-0.5">
+                    Mulai Konseling
+                </a>
+                <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 rounded-lg border border-line-strong bg-white flex flex-col items-center justify-center gap-1 cursor-pointer" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer md:hidden bg-canvas" aria-hidden="true">
+            <div class="mobile-drawer-inner">
+                <div class="border-t border-line px-5 pt-3 pb-5">
+                    <nav class="flex flex-col gap-1.5" aria-label="Navigasi Mobile">
+                        <a href="index.html#beranda" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Beranda</a>
+                        <a href="index.html#cek-perasaan" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Cek Kondisi Diri</a>
+                        <a href="index.html#layanan" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Program Layanan</a>
+                        <a href="index.html#reservasi" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Jadwal &amp; Reservasi</a>
+                        <a href="materi.html" aria-current="page" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-bold bg-sage-soft text-forest-800">Materi BK</a>
+                        <a href="tentang-kami.html" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Tentang Kami</a>
+                        <a href="index.html#faq" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Tanya Jawab (FAQ)</a>
+                        <a href="index.html#reservasi" class="drawer-link mt-2 w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold">
+                            Buat Janji Temu
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- HERO MATERI PRODI BK -->
+        <section id="atas" class="pt-12 pb-12 lg:pt-18 lg:pb-14 border-b border-line bg-linen">
+            <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-soft text-forest-800 text-xs font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-forest-800"></span>
+                        <span>Khusus Mahasiswa Prodi Bimbingan &amp; Konseling</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-ink-900 mb-4">
+                        Pusat Materi Keilmuan <em class="italic text-terracotta">Bimbingan &amp; Konseling</em>
+                    </h1>
+
+                    <p class="text-base text-ink-700 max-w-xl mb-6 leading-relaxed">
+                        Kumpulan modul ringkas dan terstruktur untuk mendalami konsep dasar BK, 12 asas, bidang &amp; jenis layanan, keterampilan konseling, kode etik profesi ABKIN, hingga asesmen kebutuhan konseli.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#daftar-materi" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold transition-all hover:-translate-y-0.5">
+                            Jelajahi Modul
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <a href="#glosarium" class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-line-strong bg-white text-forest-800 hover:border-forest-800 hover:bg-sage-soft text-sm font-semibold transition-colors">
+                            Buka Glosarium BK
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Statistik Materi -->
+                <div class="lg:col-span-5">
+                    <div class="bg-forest-900 text-canvas rounded-3xl p-6 sm:p-8 shadow-soft">
+                        <span class="block text-xs font-bold uppercase tracking-widest text-sand-gold mb-2">Peta Belajar BK</span>
+                        <h2 class="font-serif text-2xl font-bold leading-snug mb-3">Belajar Terstruktur, Siap Praktik Lapangan</h2>
+                        <p class="text-sm text-sage-muted mb-6 leading-relaxed">
+                            Setiap modul dilengkapi poin inti, contoh penerapan kasus di sekolah/kampus, referensi buku utama, dan daftar cek pemahaman mandiri.
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/15">
+                            <div>
+                                <strong class="block font-serif text-2xl font-bold text-sand-gold">8</strong>
+                                <span class="text-xs text-sage-muted">Modul Inti</span>
+                            </div>
+                            <div class="border-l border-white/15 pl-3">
+                                <strong class="block font-serif text-2xl font-bold text-canvas">4</strong>
+                                <span class="text-xs text-sage-muted">Pilar BK</span>
+                            </div>
+                            <div class="border-l border-white/15 pl-3">
+                                <strong id="stat-bookmarked" class="block font-serif text-2xl font-bold text-canvas">0</strong>
+                                <span class="text-xs text-sage-muted">Tersimpan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAFTAR MATERI + PENCARIAN & FILTER -->
+        <section id="daftar-materi" class="py-16 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5">Pustaka Modul</span>
+                        <h2 class="font-serif text-3xl font-bold text-ink-900">Katalog Materi Keilmuan BK</h2>
+                    </div>
+                    <p id="materi-counter" class="text-sm text-ink-500">Menampilkan 8 dari 8 modul</p>
+                </div>
+
+                <!-- Bar Pencarian & Filter -->
+                <div class="bg-white border border-line rounded-3xl p-5 mb-8 shadow-card space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="relative flex-1">
+                            <svg class="w-4 h-4 text-ink-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                            </svg>
+                            <label for="search-materi" class="hidden">Cari materi BK</label>
+                            <input type="search" id="search-materi" placeholder="Cari topik, mis. '12 asas', 'CBT', 'ABKIN', 'microskills', 'AUM'..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors">
+                        </div>
+                        <button type="button" id="reset-filter-btn" class="hidden px-4 py-3 rounded-xl border border-line-strong bg-white hover:bg-linen text-xs font-semibold text-ink-700 shrink-0 cursor-pointer transition-colors">
+                            Reset Pencarian
+                        </button>
+                    </div>
+
+                    <!-- Filter Pilar Keilmuan -->
+                    <div id="filter-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter pilar keilmuan BK">
+                        <button type="button" data-filter="semua" role="tab" aria-selected="true" class="filter-tab px-4 py-2 rounded-full bg-forest-800 text-white border border-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                            Semua Materi
+                        </button>
+                        <button type="button" data-filter="konsep" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-full bg-canvas text-ink-700 border border-line-strong hover:border-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                            Konsep &amp; Landasan
+                        </button>
+                        <button type="button" data-filter="layanan" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-full bg-canvas text-ink-700 border border-line-strong hover:border-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                            Bidang &amp; Layanan
+                        </button>
+                        <button type="button" data-filter="teknik" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-full bg-canvas text-ink-700 border border-line-strong hover:border-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                            Teknik Konseling
+                        </button>
+                        <button type="button" data-filter="etik" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-full bg-canvas text-ink-700 border border-line-strong hover:border-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                            Kode Etik &amp; Asesmen
+                        </button>
+                        <button type="button" data-filter="bookmark" role="tab" aria-selected="false" class="filter-tab px-4 py-2 rounded-full bg-canvas text-ink-700 border border-line-strong hover:border-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                            Tersimpan (<span id="bookmark-tab-count">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Modul -->
+                <div id="materi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Dirender dinamis oleh materi.js -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="materi-empty" class="hidden bg-white border border-line rounded-3xl p-8 text-center">
+                    <h3 class="font-serif text-xl font-bold text-ink-900 mb-2">Materi tidak ditemukan</h3>
+                    <p id="materi-empty-desc" class="text-sm text-ink-700 mb-5 max-w-md mx-auto">
+                        Coba gunakan kata kunci lain atau pilih kategori "Semua Materi" untuk melihat seluruh modul keilmuan BK.
+                    </p>
+                    <button type="button" id="empty-reset-btn" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold cursor-pointer transition-colors">
+                        Tampilkan Semua Materi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GLOSARIUM ISTILAH BK -->
+        <section id="glosarium" class="py-16 bg-linen border-y border-line scroll-mt-20">
+            <div class="max-w-3xl mx-auto px-5">
+                <div class="text-center mb-9">
+                    <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5">Referensi Cepat</span>
+                    <h2 class="font-serif text-3xl font-bold text-ink-900 mb-2">Glosarium Singkat Istilah BK</h2>
+                    <p class="text-sm text-ink-700">Istilah kunci yang sering muncul di perkuliahan, ujian, maupun praktik lapangan Bimbingan &amp; Konseling.</p>
+                </div>
+
+                <div class="space-y-3.5">
+                    <details class="bg-white border border-line rounded-2xl p-5" open>
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>Rapport (Hubungan Baik Konselor&ndash;Konseli)</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            Suasana hubungan interpersonal yang hangat, saling percaya, aman, dan penuh penerimaan antara konselor dan konseli. <em>Rapport</em> menjadi fondasi utama di tahap awal konseling agar konseli nyaman membuka diri.
+                        </p>
+                    </details>
+
+                    <details class="bg-white border border-line rounded-2xl p-5">
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>Alih Tangan Kasus (Referral)</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            Kegiatan pendukung BK berupa pelimpahan penanganan konseli kepada pihak lain yang lebih berwenang dan ahli (seperti psikolog klinis, psikiater, dokter, atau ahli hukum) apabila masalah konseli berada di luar batas kewenangan konselor.
+                        </p>
+                    </details>
+
+                    <details class="bg-white border border-line rounded-2xl p-5">
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>RPL (Rencana Pelaksanaan Layanan BK)</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            Dokumen perencanaan operasional yang disusun guru BK/konselor sebelum melaksanakan layanan (klasikal, kelompok, atau individual). Memuat tujuan layanan, topik, metode, media, langkah kegiatan, serta rencana evaluasi proses dan hasil.
+                        </p>
+                    </details>
+
+                    <details class="bg-white border border-line rounded-2xl p-5">
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>AUM (Alat Ungkap Masalah) &amp; ITP</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            <strong>AUM</strong> (Umum &amp; PTSDL) adalah instrumen asesmen non-tes untuk mengidentifikasi masalah-masalah yang sedang dialami peserta didik/mahasiswa. Sementara <strong>ITP</strong> (Inventori Tugas Perkembangan) digunakan untuk memetakan tingkat pencapaian tugas perkembangan konseli.
+                        </p>
+                    </details>
+
+                    <details class="bg-white border border-line rounded-2xl p-5">
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>Unconditional Positive Regard (Penerimaan Tanpa Syarat)</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            Konsep inti dari pendekatan <em>Person-Centered</em> (Carl Rogers) di mana konselor menghargai dan menerima konseli secara utuh sebagai pribadi yang bernilai, tanpa menghakimi latar belakang, kesalahan, maupun perasaan konseli.
+                        </p>
+                    </details>
+
+                    <details class="bg-white border border-line rounded-2xl p-5">
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>Asesmen Non-Tes dalam BK</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            Teknik pengumpulan data konseli tanpa menggunakan tes psikologis terstandar, seperti observasi, wawancara, angket kebutuhan (AKPD), sosiometri, catatan anekdot, dan studi dokumentasi untuk merancang program BK berbasis kebutuhan nyata.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA PENUTUP KE RUANG BK -->
+        <section class="py-16">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="bg-forest-800 text-canvas rounded-3xl p-7 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-soft">
+                    <div class="max-w-xl">
+                        <span class="block text-xs font-bold uppercase tracking-widest text-sand-gold mb-2">Butuh Diskusi Lebih Lanjut?</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-2">Ingin mendiskusikan studi kasus atau berkonsultasi langsung?</h2>
+                        <p class="text-sm text-sage-muted leading-relaxed">
+                            Tim konselor Ruang BK Universitas Indraprasta PGRI terbuka untuk sesi konseling pribadi, akademik, maupun diskusi arah pengembangan karir mahasiswa.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <a href="index.html#reservasi" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-canvas text-forest-900 hover:bg-linen text-sm font-semibold transition-colors">
+                            Jadwalkan Sesi BK &rarr;
+                        </a>
+                        <a href="index.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 text-canvas text-sm font-semibold transition-colors">
+                            Kembali ke Beranda
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-forest-900 text-sage-muted pt-14 pb-8">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+                <div class="md:col-span-5">
+                    <strong class="block font-serif text-lg text-canvas mb-2.5">Ruang BK &mdash; Universitas Indraprasta PGRI</strong>
+                    <p class="text-sm leading-relaxed max-w-sm">
+                        Wadah pendampingan konseling dan pusat materi keilmuan Bimbingan &amp; Konseling bagi mahasiswa Universitas Indraprasta PGRI.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-sm font-bold text-canvas mb-3">Lokasi &amp; Kontak</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Kampus Universitas Indraprasta PGRI, Gedung Layanan Mahasiswa Lt. 2 &mdash; Ruang BK, Jakarta Timur</li>
+                        <li>WhatsApp Layanan BK: <a href="https://wa.me/628561035910" target="_blank" rel="noopener noreferrer" class="text-canvas hover:text-sand-gold underline transition-colors">0856-1035-910</a></li>
+                        <li>Email: <a href="mailto:ruangbk@unindra.ac.id" class="text-canvas hover:text-sand-gold underline transition-colors">ruangbk@unindra.ac.id</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-sm font-bold text-canvas mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html#cek-perasaan" class="hover:text-sand-gold transition-colors">Cek Kondisi</a></li>
+                        <li><a href="index.html#layanan" class="hover:text-sand-gold transition-colors">Layanan BK</a></li>
+                        <li><a href="index.html#reservasi" class="hover:text-sand-gold transition-colors">Jadwal &amp; Janji Temu</a></li>
+                        <li><a href="materi.html" class="text-canvas font-semibold hover:text-sand-gold transition-colors">Materi BK</a></li>
+                        <li><a href="tentang-kami.html" class="hover:text-sand-gold transition-colors">Tentang Kami</a></li>
+                        <li><a href="index.html#faq" class="hover:text-sand-gold transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-xs text-sage-muted">
+                <p>&copy; 2026 Layanan Bimbingan Konseling &mdash; Universitas Indraprasta PGRI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL KEMBALI KE ATAS -->
+    <button type="button" id="back-to-top" aria-label="Kembali ke atas" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-forest-800 hover:bg-forest-900 text-canvas shadow-soft flex items-center justify-center cursor-pointer transition-all opacity-0 pointer-events-none">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- MODAL PEMBACA MODUL BK -->
+    <div id="materi-modal" class="modal-backdrop fixed inset-0 z-50 bg-forest-900/55 backdrop-blur-sm flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+        <div class="modal-card bg-canvas border border-line rounded-3xl max-w-2xl w-full max-h-85vh overflow-y-auto p-6 sm:p-8 shadow-soft">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="modal-code" class="text-xs font-bold uppercase tracking-wider text-ink-500">Modul</span>
+                    <span id="modal-category" class="px-3 py-1 rounded-full bg-sage-soft text-forest-800 text-xs font-bold">Kategori</span>
+                    <span id="modal-readtime" class="text-xs text-ink-500">5 Menit Baca</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="modal-bookmark-btn" class="px-3 py-1.5 rounded-full border border-line-strong bg-white hover:border-forest-800 text-xs font-semibold text-ink-700 cursor-pointer transition-colors">
+                        Simpan
+                    </button>
+                    <button type="button" id="modal-close" class="w-8 h-8 rounded-full border border-line-strong bg-white text-ink-700 text-lg leading-none flex items-center justify-center cursor-pointer" aria-label="Tutup modul">&times;</button>
+                </div>
+            </div>
+
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 leading-snug mb-4"></h3>
+
+            <div id="modal-content" class="space-y-5 text-sm text-ink-700 leading-relaxed">
+                <!-- Isi modul dirender oleh materi.js -->
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs text-ink-500">Ingin berdiskusi lebih dalam soal materi atau kasus terkait?</span>
+                <a id="modal-consult-link" href="index.html#reservasi" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold transition-colors shrink-0">
+                    Diskusikan Topik Ini di Ruang BK &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="materi.js"></script>
+    <script src="search.js"></script>
+    <script src="motion.js"></script>
+</body>
+</html>

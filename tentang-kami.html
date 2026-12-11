@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami — Ruang BK Universitas Indraprasta PGRI</title>
+    <meta name="description" content="Kenali tim di balik Cerita BK — Layanan Bimbingan Konseling dan Pusat Materi Prodi BK Universitas Indraprasta PGRI.">
+    <meta name="theme-color" content="#1F4E43">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Tentang Kami — Cerita BK Unindra">
+    <meta property="og:description" content="Profil tim pengembang dan pengelola wadah layanan serta literasi Bimbingan & Konseling Universitas Indraprasta PGRI.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F4E43'/%3E%3Cpath d='M16 25c4.5-3.2 8-6.7 8-11a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 4.3 3.5 7.8 8 11Z' fill='none' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 17v-5M13.5 14.5 16 12l2.5 2.5' fill='none' stroke='%23D9A452' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS Lokal (Offline Build) -->
+    <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="bg-canvas text-ink-900 font-sans antialiased leading-relaxed min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header id="site-header" class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-6xl mx-auto px-5 h-18 flex items-center justify-between gap-4">
+            <a href="index.html#beranda" class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-forest-800 text-canvas flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21c4.5-3.2 8-6.7 8-11a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 4.3 3.5 7.8 8 11Z"/>
+                        <path d="M12 13V8"/>
+                        <path d="M9.5 10.5 12 8l2.5 2.5"/>
+                    </svg>
+                </span>
+                <span class="flex flex-col leading-tight">
+                    <strong class="font-serif text-lg text-forest-900">Cerita BK</strong>
+                    <small class="text-xs text-ink-500">Universitas Indraprasta PGRI</small>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-7" aria-label="Navigasi Utama">
+                <a href="index.html#cek-perasaan" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Cek Kondisi</a>
+                <a href="index.html#layanan" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Layanan</a>
+                <a href="index.html#reservasi" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Jadwal &amp; Janji</a>
+                <a href="materi.html" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Materi BK</a>
+                <a href="tentang-kami.html" aria-current="page" class="text-sm font-bold text-forest-800 transition-colors">Tentang Kami</a>
+                <a href="index.html#faq" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Search, CTA & Mobile Toggle -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" data-open-search aria-label="Buka panel pencarian" title="Cari (Ctrl+K)" class="inline-flex items-center justify-center gap-2 h-10 px-3 rounded-full border border-line-strong bg-white hover:border-forest-800 hover:bg-sage-soft text-ink-700 hover:text-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <span class="hidden sm:inline-block">Cari</span>
+                </button>
+                <a href="index.html#reservasi" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold transition-all hover:-translate-y-0.5">
+                    Mulai Konseling
+                </a>
+                <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 rounded-lg border border-line-strong bg-white flex flex-col items-center justify-center gap-1 cursor-pointer" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer md:hidden bg-canvas" aria-hidden="true">
+            <div class="mobile-drawer-inner">
+                <div class="border-t border-line px-5 pt-3 pb-5">
+                    <nav class="flex flex-col gap-1.5" aria-label="Navigasi Mobile">
+                        <a href="index.html#beranda" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Beranda</a>
+                        <a href="index.html#cek-perasaan" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Cek Kondisi Diri</a>
+                        <a href="index.html#layanan" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Program Layanan</a>
+                        <a href="index.html#reservasi" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Jadwal &amp; Reservasi</a>
+                        <a href="materi.html" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Materi BK</a>
+                        <a href="tentang-kami.html" aria-current="page" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-bold bg-sage-soft text-forest-800">Tentang Kami</a>
+                        <a href="index.html#faq" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Tanya Jawab (FAQ)</a>
+                        <a href="index.html#reservasi" class="drawer-link mt-2 w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold">
+                            Buat Janji Temu
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- HERO TENTANG KAMI -->
+        <section class="pt-12 pb-12 lg:pt-18 lg:pb-14 border-b border-line bg-linen">
+            <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-soft text-forest-800 text-xs font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-forest-800"></span>
+                        <span>Kenali Tim di Balik Cerita BK</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-ink-900 mb-4">
+                        Hadir untuk mendengar, mendampingi, dan <em class="italic text-terracotta">bertumbuh bersama</em>.
+                    </h1>
+
+                    <p class="text-base text-ink-700 max-w-xl leading-relaxed">
+                        Cerita BK Universitas Indraprasta PGRI dirancang sebagai ruang aman bagi mahasiswa untuk mengakses layanan bimbingan konseling sekaligus pusat literasi keilmuan Bimbingan &amp; Konseling secara terbuka dan mudah dijangkau.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-forest-900 text-canvas rounded-3xl p-6 sm:p-8 shadow-soft">
+                        <span class="block text-xs font-bold uppercase tracking-widest text-sand-gold mb-2">Visi &amp; Semangat</span>
+                        <h2 class="font-serif text-2xl font-bold leading-snug mb-3">Ruang Aman &amp; Edukatif untuk Mahasiswa</h2>
+                        <p class="text-sm text-sage-muted leading-relaxed">
+                            Kami percaya setiap mahasiswa berhak mendapatkan pendampingan psikologis yang hangat, rahasia, serta akses materi BK yang terstruktur untuk mendukung kesehatan mental dan perkembangan akademik.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFIL TIM: 3 ORANG -->
+        <section id="tim-kami" class="py-16 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5">Tim Kami</span>
+                        <h2 class="font-serif text-3xl font-bold text-ink-900">Tiga Orang di Balik Cerita BK</h2>
+                    </div>
+                    <p class="text-sm text-ink-700 max-w-md">
+                        Profil tim pengelola dan pengembang Ruang BK Universitas Indraprasta PGRI.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- =========================================================
+                         EDIT DATA ANGGOTA 1 DI SINI
+                         Tip: Jika ingin memakai foto, ganti div inisial A1 dengan:
+                         <img src="Img/foto-1.jpg" alt="Nama Anggota 1" class="w-16 h-16 rounded-2xl object-cover shrink-0">
+                         ========================================================= -->
+                    <article class="bg-white border border-line rounded-3xl p-6 flex flex-col justify-between gap-5 transition-all hover:-translate-y-1 hover:shadow-soft">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-16 h-16 rounded-2xl bg-sage-soft text-forest-800 font-serif text-2xl font-bold flex items-center justify-center shrink-0" aria-hidden="true">
+                                    SP
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Anggota 1 &bull; Peran / Bidang</span>
+                                    <h3 class="font-serif text-xl font-bold text-ink-900 leading-snug">Shakila Putri Arwanti</h3>
+                                    <small class="block text-xs text-ink-500 mt-0.5">Prodi Bimbingan &amp; Konseling &mdash; 202401500554</small>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-ink-700 leading-relaxed">
+                                Merancang materi dan pendekatan layanan Bimbingan &amp; Konseling agar empatik, jelas, serta relevan untuk kebutuhan pengguna web.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- =========================================================
+                         EDIT DATA ANGGOTA 2 DI SINI
+                         ========================================================= -->
+                    <article class="bg-white border border-line rounded-3xl p-6 flex flex-col justify-between gap-5 transition-all hover:-translate-y-1 hover:shadow-soft">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-16 h-16 rounded-2xl bg-warm-soft text-terracotta-dark font-serif text-2xl font-bold flex items-center justify-center shrink-0" aria-hidden="true">
+                                    AS
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Anggota 2 &bull; Peran / Bidang</span>
+                                    <h3 class="font-serif text-xl font-bold text-ink-900 leading-snug">Aulia Syarifah</h3>
+                                    <small class="block text-xs text-ink-500 mt-0.5">Prodi Bimbingan &amp; Konseling &mdash; 202401500555</small>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-ink-700 leading-relaxed">
+                                Menyusun alur layanan, penjadwalan, dan informasi pendukung agar navigasi konsultasi terasa aman dan mudah diakses.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- =========================================================
+                         EDIT DATA ANGGOTA 3 DI SINI
+                         ========================================================= -->
+                    <article class="bg-white border border-line rounded-3xl p-6 flex flex-col justify-between gap-5 transition-all hover:-translate-y-1 hover:shadow-soft">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-16 h-16 rounded-2xl bg-gold-soft text-gold-dark font-serif text-2xl font-bold flex items-center justify-center shrink-0" aria-hidden="true">
+                                    AR
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Anggota 3 &bull; Peran / Bidang</span>
+                                    <h3 class="font-serif text-xl font-bold text-ink-900 leading-snug">Andi Rasni Matapasa</h3>
+                                    <small class="block text-xs text-ink-500 mt-0.5">Prodi Bimbingan &amp; Konseling &mdash; 202401500571</small>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-ink-700 leading-relaxed">
+                                Mengembangkan konten, meninjau kejelasan teks, serta membantu memastikan tampilan dan keterbacaan halaman web berjalan rapi.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- NILAI & KOMITMEN LAYANAN -->
+        <section class="py-16 bg-linen border-y border-line">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="mb-9">
+                    <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5">Prinsip Kami</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900">Nilai yang Kami Pegang dalam Layanan BK</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white border border-line rounded-2xl p-6">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sage-soft text-forest-800 font-serif font-bold text-base mb-4">01</span>
+                        <h3 class="font-serif text-lg font-bold text-ink-900 mb-1.5">Asas Kerahasiaan</h3>
+                        <p class="text-sm text-ink-700 leading-relaxed">Menjunjung tinggi kode etik Bimbingan &amp; Konseling (ABKIN) sehingga setiap cerita konseli terjaga privasinya.</p>
+                    </div>
+
+                    <div class="bg-white border border-line rounded-2xl p-6">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-warm-soft text-terracotta-dark font-serif font-bold text-base mb-4">02</span>
+                        <h3 class="font-serif text-lg font-bold text-ink-900 mb-1.5">Tanpa Penghakiman</h3>
+                        <p class="text-sm text-ink-700 leading-relaxed">Menghadirkan ruang penerimaan tanpa syarat agar mahasiswa nyaman bercerita dan berproses sesuai ritmenya.</p>
+                    </div>
+
+                    <div class="bg-white border border-line rounded-2xl p-6">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gold-soft text-gold-dark font-serif font-bold text-base mb-4">03</span>
+                        <h3 class="font-serif text-lg font-bold text-ink-900 mb-1.5">Terbuka &amp; Edukatif</h3>
+                        <p class="text-sm text-ink-700 leading-relaxed">Menyediakan layanan gratis serta pusat materi keilmuan BK yang mudah diakses untuk mendukung kemandirian mahasiswa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA PENUTUP -->
+        <section class="py-16">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="bg-forest-800 text-canvas rounded-3xl p-7 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-soft">
+                    <div class="max-w-xl">
+                        <span class="block text-xs font-bold uppercase tracking-widest text-sand-gold mb-2">Langkah Selanjutnya</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-2">Siap bercerita atau ingin mempelajari materi BK?</h2>
+                        <p class="text-sm text-sage-muted leading-relaxed">
+                            Kamu bisa langsung menjadwalkan sesi konseling di halaman utama atau membaca kumpulan modul keilmuan Prodi BK.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <a href="index.html#reservasi" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-canvas text-forest-900 hover:bg-linen text-sm font-semibold transition-colors">
+                            Jadwalkan Sesi BK &rarr;
+                        </a>
+                        <a href="materi.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 text-canvas text-sm font-semibold transition-colors">
+                            Buka Materi BK
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-forest-900 text-sage-muted pt-14 pb-8">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+                <div class="md:col-span-5">
+                    <strong class="block font-serif text-lg text-canvas mb-2.5">Ruang BK &mdash; Universitas Indraprasta PGRI</strong>
+                    <p class="text-sm leading-relaxed max-w-sm">
+                        Wadah pendampingan konseling dan pusat materi keilmuan Bimbingan &amp; Konseling bagi mahasiswa Universitas Indraprasta PGRI.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-sm font-bold text-canvas mb-3">Lokasi &amp; Kontak</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Kampus Universitas Indraprasta PGRI, Gedung Layanan Mahasiswa Lt. 2 &mdash; Ruang BK, Jakarta Timur</li>
+                        <li>WhatsApp Layanan BK: <a href="https://wa.me/628561035910" target="_blank" rel="noopener noreferrer" class="text-canvas hover:text-sand-gold underline transition-colors">0856-1035-910</a></li>
+                        <li>Email: <a href="mailto:ruangbk@unindra.ac.id" class="text-canvas hover:text-sand-gold underline transition-colors">ruangbk@unindra.ac.id</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-sm font-bold text-canvas mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html#cek-perasaan" class="hover:text-sand-gold transition-colors">Cek Kondisi</a></li>
+                        <li><a href="index.html#layanan" class="hover:text-sand-gold transition-colors">Layanan BK</a></li>
+                        <li><a href="index.html#reservasi" class="hover:text-sand-gold transition-colors">Jadwal &amp; Janji Temu</a></li>
+                        <li><a href="materi.html" class="hover:text-sand-gold transition-colors">Materi BK</a></li>
+                        <li><a href="tentang-kami.html" class="text-canvas font-semibold hover:text-sand-gold transition-colors">Tentang Kami</a></li>
+                        <li><a href="index.html#faq" class="hover:text-sand-gold transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-xs text-sage-muted">
+                <p>&copy; 2026 Layanan Bimbingan Konseling &mdash; Universitas Indraprasta PGRI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL KEMBALI KE ATAS -->
+    <button type="button" id="back-to-top" aria-label="Kembali ke atas" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-forest-800 hover:bg-forest-900 text-canvas shadow-soft flex items-center justify-center cursor-pointer transition-all opacity-0 pointer-events-none">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script>
+        const siteHeader = document.getElementById('site-header');
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        function closeDrawer() {
+            mobileDrawer.classList.remove('is-open');
+            mobileDrawer.setAttribute('aria-hidden', 'true');
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mobileDrawer.classList.toggle('is-open');
+            mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        drawerLinks.forEach((link) => link.addEventListener('click', closeDrawer));
+
+        document.addEventListener('click', (e) => {
+            if (mobileDrawer.classList.contains('is-open') && !siteHeader.contains(e.target)) {
+                closeDrawer();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+                closeDrawer();
+            }
+        });
+
+        function handleScroll() {
+            if (window.scrollY > 360) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.add('opacity-100');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.remove('opacity-100');
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+    <script src="search.js"></script>
+    <script src="motion.js"></script>
+</body>
+</html>

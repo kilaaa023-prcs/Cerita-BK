@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang BK — Layanan Bimbingan Konseling Universitas Indraprasta PGRI</title>
+    <meta name="description" content="Layanan Bimbingan Konseling Mahasiswa Universitas Indraprasta PGRI. Ruang aman, profesional, gratis, dan rahasia untuk konseling individu, akademik, karir, dan kelompok.">
+    <meta name="theme-color" content="#1F4E43">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Ruang BK — Layanan Bimbingan Konseling Unindra">
+    <meta property="og:description" content="Ceritakan bebanmu di ruang yang tenang dan tanpa penghakiman. Layanan konseling mahasiswa yang rahasia dan gratis.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F4E43'/%3E%3Cpath d='M16 25c4.5-3.2 8-6.7 8-11a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 4.3 3.5 7.8 8 11Z' fill='none' stroke='%23FAF7F2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 17v-5M13.5 14.5 16 12l2.5 2.5' fill='none' stroke='%23D9A452' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS Lokal (Hasil Build / Siap Offline Tanpa CDN) -->
+    <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="bg-canvas text-ink-900 font-sans antialiased leading-relaxed min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header id="site-header" class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-6xl mx-auto px-5 h-18 flex items-center justify-between gap-4">
+            <a href="#beranda" class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-forest-800 text-canvas flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21c4.5-3.2 8-6.7 8-11a5 5 0 0 0-8-4 5 5 0 0 0-8 4c0 4.3 3.5 7.8 8 11Z"/>
+                        <path d="M12 13V8"/>
+                        <path d="M9.5 10.5 12 8l2.5 2.5"/>
+                    </svg>
+                </span>
+                <span class="flex flex-col leading-tight">
+                    <strong class="font-serif text-lg text-forest-900">Cerita BK</strong>
+                    <small class="text-xs text-ink-500">Universitas Indraprasta PGRI</small>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-7" aria-label="Navigasi Utama">
+                <a href="#cek-perasaan" class="nav-link text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Cek Kondisi</a>
+                <a href="#layanan" class="nav-link text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Layanan</a>
+                <a href="#reservasi" class="nav-link text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Jadwal &amp; Janji</a>
+                <a href="materi.html" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Materi BK</a>
+                <a href="tentang-kami.html" class="text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">Tentang Kami</a>
+                <a href="#faq" class="nav-link text-sm font-medium text-ink-700 hover:text-forest-800 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Search, CTA & Mobile Toggle -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" data-open-search aria-label="Buka panel pencarian" title="Cari (Ctrl+K)" class="inline-flex items-center justify-center gap-2 h-10 px-3 rounded-full border border-line-strong bg-white hover:border-forest-800 hover:bg-sage-soft text-ink-700 hover:text-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <span class="hidden sm:inline-block">Cari</span>
+                </button>
+                <a href="#reservasi" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold transition-all hover:-translate-y-0.5">
+                    Mulai Konseling
+                </a>
+                <button id="menu-toggle" type="button" class="md:hidden w-10 h-10 rounded-lg border border-line-strong bg-white flex flex-col items-center justify-center gap-1 cursor-pointer" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                    <span class="w-4 h-0.5 bg-ink-900 rounded-full block"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer md:hidden bg-canvas" aria-hidden="true">
+            <div class="mobile-drawer-inner">
+                <div class="border-t border-line px-5 pt-3 pb-5">
+                    <nav class="flex flex-col gap-1.5" aria-label="Navigasi Mobile">
+                        <a href="#cek-perasaan" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Cek Kondisi Diri</a>
+                        <a href="#layanan" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Program Layanan</a>
+                        <a href="#alur" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Alur Konseling</a>
+                        <a href="#reservasi" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Jadwal &amp; Reservasi</a>
+                        <a href="materi.html" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Materi BK</a>
+                        <a href="tentang-kami.html" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Tentang Kami</a>
+                        <a href="#faq" class="drawer-link px-3 py-2.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-linen">Tanya Jawab (FAQ)</a>
+                        <a href="#reservasi" class="drawer-link mt-2 w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold">
+                            Buat Janji Temu
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- HERO: Editorial Asimetris -->
+        <section id="beranda" class="pt-12 pb-14 lg:pt-18 lg:pb-16 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-soft text-forest-800 text-xs font-semibold mb-5">
+                        <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        <span id="live-status-text">Ruang Aman &bull; Kerahasiaan Terjaga</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-ink-900 mb-5">
+                        Ceritakan bebanmu di ruang yang <em class="italic text-terracotta">tenang</em> dan tanpa penghakiman.
+                    </h1>
+
+                    <p class="text-base text-ink-700 max-w-xl mb-7 leading-relaxed">
+                        Layanan Bimbingan Konseling Universitas Indraprasta PGRI hadir mendampingi mahasiswa menghadapi tekanan kuliah, kegalauan arah karir, hingga dinamika pribadi secara profesional dan rahasia.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3.5 mb-8">
+                        <a href="#reservasi" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold transition-all hover:-translate-y-0.5">
+                            Jadwalkan Sesi
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#cek-perasaan" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-line-strong text-forest-800 hover:bg-linen hover:border-forest-800 text-sm font-semibold transition-colors">
+                            Cek Kondisi Dulu
+                        </a>
+                    </div>
+
+                    <!-- Quick Topic Chips -->
+                    <div class="border-t border-line pt-5">
+                        <span class="block text-xs font-semibold text-ink-500 mb-2.5">Topik yang sering dibahas:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-service="Konseling Akademik" data-note="Saya butuh bantuan manajemen waktu dan fokus kuliah." class="px-3.5 py-1.5 rounded-full bg-white border border-line-strong text-xs font-semibold text-ink-700 hover:bg-forest-800 hover:text-white hover:border-forest-800 transition-colors cursor-pointer">
+                                Fokus Kuliah
+                            </button>
+                            <button type="button" data-service="Bimbingan Karir" data-note="Saya ingin berdiskusi soal minat bakat dan rencana karir setelah lulus." class="px-3.5 py-1.5 rounded-full bg-white border border-line-strong text-xs font-semibold text-ink-700 hover:bg-forest-800 hover:text-white hover:border-forest-800 transition-colors cursor-pointer">
+                                Arah Karir
+                            </button>
+                            <button type="button" data-service="Konseling Individu" data-note="Saya merasa cemas/stres akhir-akhir ini dan ingin bercerita." class="px-3.5 py-1.5 rounded-full bg-white border border-line-strong text-xs font-semibold text-ink-700 hover:bg-forest-800 hover:text-white hover:border-forest-800 transition-colors cursor-pointer">
+                                Cemas &amp; Stres
+                            </button>
+                            <button type="button" data-service="Konseling Kelompok" data-note="Saya tertarik ikut sesi diskusi kelompok sebaya." class="px-3.5 py-1.5 rounded-full bg-white border border-line-strong text-xs font-semibold text-ink-700 hover:bg-forest-800 hover:text-white hover:border-forest-800 transition-colors cursor-pointer">
+                                Relasi Sosial
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white border border-line rounded-3xl p-5 shadow-soft">
+                        <div class="relative rounded-2xl overflow-hidden mb-5">
+                            <img src="Img/Gambar-Bk.jpeg" alt="Sesi konseling di Ruang BK Universitas Indraprasta PGRI" width="1200" height="800" decoding="async" fetchpriority="high" class="w-full h-auto block">
+                            <span class="absolute bottom-3 left-3 bg-canvas/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">
+                                100% Rahasia &amp; Gratis
+                            </span>
+                        </div>
+
+                        <blockquote class="font-serif italic text-base leading-relaxed text-ink-900 pb-4 mb-4 border-b border-line">
+                            &ldquo;Meminta bantuan bukan tanda kelemahan, melainkan langkah pertama untuk merawat dirimu sendiri.&rdquo;
+                        </blockquote>
+
+                        <div class="grid grid-cols-3 gap-3 text-left">
+                            <div>
+                                <strong class="block text-sm font-bold text-forest-900">4 Layanan</strong>
+                                <span class="text-xs text-ink-500">Individu &ndash; Karir</span>
+                            </div>
+                            <div class="border-l border-line pl-3">
+                                <strong class="block text-sm font-bold text-forest-900">Sen&ndash;Jum</strong>
+                                <span class="text-xs text-ink-500">Tatap Muka / WA</span>
+                            </div>
+                            <div class="border-l border-line pl-3">
+                                <strong class="block text-sm font-bold text-forest-900">Privat</strong>
+                                <span class="text-xs text-ink-500">Kode Etik BK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHECK-IN PERASAAN + LATIHAN NAPAS 4-4-4 -->
+        <section id="cek-perasaan" class="pb-12 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="bg-linen border border-line rounded-3xl p-6 sm:p-8">
+                    <div class="mb-5">
+                        <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1">Check-in Singkat</span>
+                        <h2 class="font-serif text-2xl font-bold text-ink-900 mb-1">Bagaimana perasaanmu hari ini?</h2>
+                        <p class="text-sm text-ink-700">Pilih satu kondisi yang paling mendekati. Kami akan arahkan layanan yang paling pas untukmu.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" role="group" aria-label="Pilihan kondisi perasaan">
+                        <button type="button" data-mood="lelah" aria-pressed="false" class="mood-btn text-left bg-white border border-line hover:border-forest-700 rounded-2xl p-4 flex flex-col gap-1 transition-all hover:-translate-y-0.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-terracotta mb-1.5"></span>
+                            <strong class="text-sm font-bold text-ink-900">Kewalahan &amp; Lelah</strong>
+                            <small class="text-xs text-ink-500">Tugas kuliah menumpuk, susah fokus</small>
+                        </button>
+
+                        <button type="button" data-mood="cemas" aria-pressed="false" class="mood-btn text-left bg-white border border-line hover:border-forest-700 rounded-2xl p-4 flex flex-col gap-1 transition-all hover:-translate-y-0.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sand-gold mb-1.5"></span>
+                            <strong class="text-sm font-bold text-ink-900">Cemas / Overthinking</strong>
+                            <small class="text-xs text-ink-500">Pikiran penuh &amp; gelisah</small>
+                        </button>
+
+                        <button type="button" data-mood="bingung" aria-pressed="false" class="mood-btn text-left bg-white border border-line hover:border-forest-700 rounded-2xl p-4 flex flex-col gap-1 transition-all hover:-translate-y-0.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-forest-700 mb-1.5"></span>
+                            <strong class="text-sm font-bold text-ink-900">Bingung Arah Karir</strong>
+                            <small class="text-xs text-ink-500">Ragu soal minat &amp; masa depan</small>
+                        </button>
+
+                        <button type="button" data-mood="cerita" aria-pressed="false" class="mood-btn text-left bg-white border border-line hover:border-forest-700 rounded-2xl p-4 flex flex-col gap-1 transition-all hover:-translate-y-0.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-plum mb-1.5"></span>
+                            <strong class="text-sm font-bold text-ink-900">Butuh Teman Cerita</strong>
+                            <small class="text-xs text-ink-500">Ingin didengarkan tanpa dihakimi</small>
+                        </button>
+                    </div>
+
+                    <div id="mood-result" class="hidden mt-5 bg-white border border-line-strong border-l-4 border-l-terracotta rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <strong id="mood-result-title" class="block text-sm font-bold text-forest-900 mb-1">Rekomendasi untukmu</strong>
+                            <p id="mood-result-desc" class="text-sm text-ink-700"></p>
+                        </div>
+                        <button type="button" id="mood-apply-btn" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors">
+                            Isi Form dengan Topik Ini
+                        </button>
+                    </div>
+
+                    <!-- Mini Widget: Latihan Napas 4-4-4 -->
+                    <div class="mt-6 pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-sage-soft border border-forest-700/30 flex items-center justify-center shrink-0">
+                                <span id="breathing-orb" class="breathing-orb w-5 h-5 rounded-full bg-forest-800 block"></span>
+                            </div>
+                            <div>
+                                <strong id="breathing-phase" class="block text-sm font-bold text-forest-900">Jeda Tenang: Latihan Napas 4-4-4</strong>
+                                <p id="breathing-hint" class="text-xs text-ink-700">Tarik 4 detik, tahan 4 detik, embuskan 4 detik untuk meredakan tegang sejenak.</p>
+                            </div>
+                        </div>
+                        <button type="button" id="breathing-toggle" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-white border border-line-strong hover:border-forest-800 text-forest-800 text-xs font-semibold shrink-0 cursor-pointer transition-colors">
+                            Mulai Latihan Napas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAYANAN: Bento Grid Asimetris -->
+        <section id="layanan" class="py-16 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5">Program Pendampingan</span>
+                        <h2 class="font-serif text-3xl font-bold text-ink-900">Layanan Bimbingan Konseling</h2>
+                    </div>
+                    <p class="text-sm text-ink-700 max-w-md">
+                        Setiap mahasiswa punya cerita yang berbeda. Pilih bentuk sesi yang paling membuatmu merasa nyaman.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Featured Card (Span 2) -->
+                    <article class="md:col-span-2 bg-forest-800 text-canvas rounded-3xl p-7 flex flex-col justify-between gap-5 transition-all hover:-translate-y-1 shadow-soft">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="font-serif text-xl font-bold text-sand-gold">01</span>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 text-canvas">Paling Sering Dipilih</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold mb-2">Konseling Individu</h3>
+                            <p class="text-sm text-sage-muted leading-relaxed">
+                                Sesi tatap muka atau online empat mata bersama konselor untuk membahas persoalan pribadi, emosi, keluarga, maupun tekanan batin secara mendalam dalam suasana aman dan sepenuhnya rahasia.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs text-sage-muted">
+                            <span>Durasi 45&ndash;60 menit &bull; 1-on-1</span>
+                            <button type="button" data-service="Konseling Individu" class="font-bold text-sm text-canvas hover:text-sand-gold transition-colors cursor-pointer bg-transparent border-0">
+                                Pilih Layanan &rarr;
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="bg-warm-soft border border-line rounded-3xl p-7 flex flex-col justify-between gap-5 transition-all hover:-translate-y-1 hover:shadow-soft">
+                        <div>
+                            <span class="block font-serif text-xl font-bold text-terracotta mb-4">02</span>
+                            <h3 class="font-serif text-xl font-bold text-ink-900 mb-2">Konseling Akademik</h3>
+                            <p class="text-sm text-ink-700 leading-relaxed">
+                                Membantu menyusun strategi belajar efektif, mengatasi prokrastinasi tugas/skripsi, manajemen waktu, serta kecemasan saat menghadapi ujian.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-line">
+                            <button type="button" data-service="Konseling Akademik" class="font-bold text-sm text-forest-800 hover:text-terracotta transition-colors cursor-pointer bg-transparent border-0">
+                                Pilih Layanan &rarr;
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="bg-sage-soft border border-line rounded-3xl p-7 flex flex-col justify-between gap-5 transition-all hover:-translate-y-1 hover:shadow-soft">
+                        <div>
+                            <span class="block font-serif text-xl font-bold text-terracotta mb-4">03</span>
+                            <h3 class="font-serif text-xl font-bold text-ink-900 mb-2">Bimbingan Karir</h3>
+                            <p class="text-sm text-ink-700 leading-relaxed">
+                                Pemetaan minat, bakat, kesiapan dunia kerja, magang, serta perencanaan studi lanjutan agar langkah masa depanmu lebih terarah.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-line">
+                            <button type="button" data-service="Bimbingan Karir" class="font-bold text-sm text-forest-800 hover:text-terracotta transition-colors cursor-pointer bg-transparent border-0">
+                                Pilih Layanan &rarr;
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 (Span 2) -->
+                    <article class="md:col-span-2 bg-white border border-line rounded-3xl p-7 flex flex-col justify-between gap-5 transition-all hover:-translate-y-1 hover:shadow-soft">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="font-serif text-xl font-bold text-terracotta">04</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full border border-line-strong text-ink-700">Kelompok Kecil</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-ink-900 mb-2">Konseling Kelompok</h3>
+                                <p class="text-sm text-ink-700 leading-relaxed max-w-xl">
+                                    Diskusi terarah bersama sesama mahasiswa untuk melatih kepercayaan diri, komunikasi asertif, dan saling menguatkan dalam dinamika sosial kampus.
+                                </p>
+                            </div>
+                            <button type="button" data-service="Konseling Kelompok" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-white border border-line-strong hover:border-forest-800 text-ink-900 hover:text-forest-800 text-xs font-semibold shrink-0 cursor-pointer transition-colors">
+                                Daftar Sesi Kelompok
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALUR KONSELING: 3 LANGKAH MUDAH -->
+        <section id="alur" class="pb-16 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="mb-8">
+                    <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5">Cara Kerja</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900">Tiga Langkah Mulai Konseling</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white border border-line rounded-2xl p-6">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sage-soft text-forest-800 font-serif font-bold text-base mb-4">1</span>
+                        <h3 class="font-serif text-lg font-bold text-ink-900 mb-1.5">Isi Formulir Reservasi</h3>
+                        <p class="text-sm text-ink-700 leading-relaxed">Pilih layanan, metode sesi (tatap muka atau online), serta tanggal dan slot jam yang sesuai jadwal kuliahmu.</p>
+                    </div>
+
+                    <div class="bg-white border border-line rounded-2xl p-6">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-warm-soft text-terracotta-dark font-serif font-bold text-base mb-4">2</span>
+                        <h3 class="font-serif text-lg font-bold text-ink-900 mb-1.5">Konfirmasi via WhatsApp</h3>
+                        <p class="text-sm text-ink-700 leading-relaxed">Sistem menyiapkan format pesan otomatis. Cukup klik kirim agar konselor segera mengonfirmasi slot jadwalmu.</p>
+                    </div>
+
+                    <div class="bg-white border border-line rounded-2xl p-6">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gold-soft text-gold-dark font-serif font-bold text-base mb-4">3</span>
+                        <h3 class="font-serif text-lg font-bold text-ink-900 mb-1.5">Jalani Sesi dengan Tenang</h3>
+                        <p class="text-sm text-ink-700 leading-relaxed">Datang ke Ruang BK atau mulai sesi via WhatsApp sesuai kesepakatan. Semua percakapan dijamin rahasia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESERVASI & JADWAL TERPADU -->
+        <section id="reservasi" class="py-16 bg-linen border-y border-line scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                <!-- Sidebar Jadwal -->
+                <aside class="lg:col-span-5 bg-forest-900 text-canvas rounded-3xl p-7 sm:p-8">
+                    <span class="block text-xs font-bold uppercase tracking-widest text-sand-gold mb-2">Reservasi Sesi</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-3">Jadwal Pelayanan &amp; Janji Temu</h2>
+                    <p class="text-sm text-sage-muted mb-6 leading-relaxed">
+                        Kamu bisa langsung datang ke Ruang BK kampus pada jam operasional atau mengamankan slot konseling lewat formulir di samping.
+                    </p>
+
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/15 text-sm">
+                            <span>Senin &ndash; Kamis</span>
+                            <strong class="text-xs bg-white/15 px-3 py-1 rounded-lg">07.30 &ndash; 15.00 WIB</strong>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/15 text-sm">
+                            <span>Jumat</span>
+                            <strong class="text-xs bg-white/15 px-3 py-1 rounded-lg">07.30 &ndash; 11.30 WIB</strong>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 text-sm text-sage-muted">
+                            <span>Sabtu, Minggu &amp; Libur</span>
+                            <strong class="text-xs bg-terracotta/35 text-warm-soft px-3 py-1 rounded-lg">Tutup</strong>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 bg-white/10 border border-white/15 rounded-2xl p-4 text-xs text-sage-muted leading-relaxed">
+                            <svg class="w-5 h-5 text-sand-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect width="18" height="11" x="3" y="11" rx="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <p>
+                                <strong class="text-canvas">Catatan Darurat Jam Kerja:</strong> Jika membutuhkan pendampingan mendesak saat jam operasional berlangsung, silakan datang langsung ke Ruang BK tanpa menunggu antrean online.
+                            </p>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-terracotta/20 border border-terracotta/40 rounded-2xl p-4 text-xs text-warm-soft leading-relaxed">
+                            <svg class="w-5 h-5 text-sand-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <p>
+                                <strong class="text-canvas">Kondisi Krisis di Luar Jam Kerja:</strong> Hubungi Layanan Psikologi Nasional (SEJIWA / Kemenkes) di <a href="tel:119" class="underline font-bold text-canvas hover:text-sand-gold">119 ext. 8</a> atau fasilitas kesehatan terdekat.
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Form Card -->
+                <div class="lg:col-span-7 bg-white border border-line rounded-3xl p-6 sm:p-8 shadow-card">
+                    <!-- Riwayat Janji Temu Terakhir (localStorage) -->
+                    <div id="booking-history" class="hidden mb-6 bg-canvas border border-line-strong rounded-2xl p-4"></div>
+
+                    <form id="booking-form" class="space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="flex flex-col gap-1.5">
+                                <label for="nama" class="text-xs font-bold text-ink-700">Nama Lengkap <span class="text-terracotta">*</span></label>
+                                <input type="text" id="nama" autocomplete="name" required placeholder="Contoh: Ahmad Rizky" class="w-full px-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors">
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+                                <label for="kelas" class="text-xs font-bold text-ink-700">Program Studi &amp; Semester <span class="text-terracotta">*</span></label>
+                                <input type="text" id="kelas" required placeholder="Contoh: Bimbingan & Konseling — Sem. 4" class="w-full px-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label for="layanan-select" class="text-xs font-bold text-ink-700">Jenis Layanan <span class="text-terracotta">*</span></label>
+                            <select id="layanan-select" required class="w-full px-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors">
+                                <option value="" disabled selected>Pilih jenis layanan</option>
+                                <option value="Konseling Individu">Konseling Individu</option>
+                                <option value="Konseling Akademik">Konseling Akademik</option>
+                                <option value="Bimbingan Karir">Bimbingan Karir</option>
+                                <option value="Konseling Kelompok">Konseling Kelompok</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="flex flex-col gap-1.5">
+                                <label for="metode-sesi" class="text-xs font-bold text-ink-700">Metode Sesi <span class="text-terracotta">*</span></label>
+                                <select id="metode-sesi" required class="w-full px-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors">
+                                    <option value="Tatap Muka di Ruang BK">Tatap Muka di Ruang BK</option>
+                                    <option value="Online via WhatsApp">Online via WhatsApp</option>
+                                </select>
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+                                <label for="jam-sesi" class="text-xs font-bold text-ink-700">Pilihan Slot Waktu <span class="text-terracotta">*</span></label>
+                                <select id="jam-sesi" required class="w-full px-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors">
+                                    <option value="Pagi (08.00 – 11.00 WIB)">Pagi (08.00 &ndash; 11.00 WIB)</option>
+                                    <option value="Siang (13.00 – 15.00 WIB)">Siang (13.00 &ndash; 15.00 WIB)</option>
+                                </select>
+                                <small id="slot-hint" class="text-xs text-ink-500">Senin&ndash;Kamis tersedia Pagi &amp; Siang; Jumat khusus Pagi.</small>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="flex flex-col gap-1.5">
+                                <label for="tanggal" class="text-xs font-bold text-ink-700">Rencana Tanggal <span class="text-terracotta">*</span></label>
+                                <input type="date" id="tanggal" required class="w-full px-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors">
+                                <small id="date-hint" class="text-xs text-ink-500">Pilih hari kerja (Senin&ndash;Jumat).</small>
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+                                <label for="whatsapp" class="text-xs font-bold text-ink-700">No. WhatsApp Aktif <span class="text-terracotta">*</span></label>
+                                <input type="tel" id="whatsapp" autocomplete="tel" required placeholder="081234567890" class="w-full px-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors">
+                                <small class="text-xs text-ink-500">Format 08xxxxxxxxxx (10&ndash;14 digit).</small>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label for="catatan" class="text-xs font-bold text-ink-700">Gambaran Singkat Perihal (Opsional)</label>
+                            <textarea id="catatan" rows="3" placeholder="Tulis singkat hal yang ingin didiskusikan, atau kosongkan jika lebih nyaman cerita langsung..." class="w-full px-4 py-3 rounded-xl border border-line-strong bg-canvas focus:bg-white focus:border-forest-800 text-sm text-ink-900 outline-none transition-colors"></textarea>
+                        </div>
+
+                        <div id="form-error" class="hidden bg-warm-soft border border-terracotta/40 text-terracotta-dark text-sm font-semibold px-4 py-3 rounded-xl" role="alert"></div>
+
+                        <button type="submit" id="submit-booking-btn" class="w-full py-3.5 px-6 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold transition-all hover:-translate-y-0.5 cursor-pointer">
+                            Kirim Janji Temu
+                        </button>
+                    </form>
+
+                    <!-- Alert Success -->
+                    <div id="alert-success" class="hidden mt-5 bg-sage-soft border border-forest-700/30 rounded-2xl p-5" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUKASI: Layout Majalah Editorial -->
+        <section id="edukasi" class="py-16 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5">Ruang Baca</span>
+                        <h2 class="font-serif text-3xl font-bold text-ink-900">Artikel &amp; Panduan Mandiri</h2>
+                    </div>
+                    <p class="text-sm text-ink-700 max-w-md">
+                        Bacaan singkat yang bisa langsung kamu praktikkan kapan pun pikiran mulai terasa penuh.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <!-- Featured Article -->
+                    <article class="md:col-span-7 bg-sage-soft border border-line rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-ink-500 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-white text-forest-800 font-bold">Kesehatan Mental</span>
+                                <span>5 Menit Baca</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 leading-snug mb-3">
+                                Cara Mengatasi Stres dan Kecemasan Menjelang Ujian
+                            </h3>
+                            <p class="text-sm text-ink-700 leading-relaxed">
+                                Kenali tanda kelelahan mental sejak awal, lalu terapkan teknik napas 4-4-4 dan pembagian target belajar kecil agar kepala tetap dingin saat pekan UTS/UAS tiba.
+                            </p>
+                        </div>
+                        <div>
+                            <button type="button" data-article="stres" class="read-more-btn inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-white border border-line-strong hover:border-forest-800 text-ink-900 hover:text-forest-800 text-xs font-semibold cursor-pointer transition-colors">
+                                Baca Artikel Lengkap &rarr;
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Stacked Secondary Articles -->
+                    <div class="md:col-span-5 flex flex-col gap-5">
+                        <article class="bg-white border border-line rounded-3xl p-6 flex flex-col justify-between gap-4 flex-1">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-ink-500 mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-warm-soft text-terracotta-dark font-bold">Tips Belajar</span>
+                                    <span>4 Menit Baca</span>
+                                </div>
+                                <h3 class="font-serif text-lg font-bold text-ink-900 leading-snug mb-2">
+                                    Teknik Pomodoro: Belajar Fokus 25 Menit Tanpa Cepat Lelah
+                                </h3>
+                                <p class="text-sm text-ink-700">
+                                    Mengapa jeda singkat 5 menit justru membantu otak mengunci materi kuliah lebih efektif daripada belajar maraton berjam-jam.
+                                </p>
+                            </div>
+                            <button type="button" data-article="pomodoro" class="read-more-btn text-left font-bold text-sm text-forest-800 hover:text-terracotta transition-colors cursor-pointer bg-transparent border-0">
+                                Baca Selengkapnya &rarr;
+                            </button>
+                        </article>
+
+                        <article class="bg-white border border-line rounded-3xl p-6 flex flex-col justify-between gap-4 flex-1">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-ink-500 mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-gold-soft text-gold-dark font-bold">Pengembangan Karir</span>
+                                    <span>6 Menit Baca</span>
+                                </div>
+                                <h3 class="font-serif text-lg font-bold text-ink-900 leading-snug mb-2">
+                                    Membedakan Minat &amp; Bakat Sebelum Memilih Jalur Karir
+                                </h3>
+                                <p class="text-sm text-ink-700">
+                                    Panduan refleksi sederhana untuk memetakan kelebihan dirimu agar keputusan magang maupun karir tidak sekadar ikut tren.
+                                </p>
+                            </div>
+                            <button type="button" data-article="karir" class="read-more-btn text-left font-bold text-sm text-forest-800 hover:text-terracotta transition-colors cursor-pointer bg-transparent border-0">
+                                Baca Selengkapnya &rarr;
+                            </button>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-linen border border-line rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <strong class="block font-serif text-lg font-bold text-ink-900 mb-1">Ingin mendalami teori &amp; keilmuan Prodi BK?</strong>
+                        <p class="text-sm text-ink-700">Pelajari 8 modul inti (12 Asas BK, 4 Bidang Layanan, Microskills, Kode Etik ABKIN, Asesmen) dan Glosarium istilah BK.</p>
+                    </div>
+                    <a href="materi.html" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold shrink-0 transition-all hover:-translate-y-0.5">
+                        Buka Pusat Materi Prodi BK &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ ACCORDION -->
+        <section id="faq" class="py-16 bg-linen border-t border-line scroll-mt-20">
+            <div class="max-w-3xl mx-auto px-5">
+                <div class="text-center mb-9">
+                    <span class="block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5">Pertanyaan Umum</span>
+                    <h2 class="font-serif text-3xl font-bold text-ink-900">Masih ragu untuk mulai konseling?</h2>
+                </div>
+
+                <div class="space-y-3.5">
+                    <details class="bg-white border border-line rounded-2xl p-5" open>
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>Apakah semua cerita saya dijamin kerahasiaannya?</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            Ya. Seluruh sesi mengikuti asas kerahasiaan kode etik Bimbingan Konseling. Ceritamu tidak akan dibagikan kepada teman, dosen, maupun pihak luar tanpa persetujuanmu.
+                        </p>
+                    </details>
+
+                    <details class="bg-white border border-line rounded-2xl p-5">
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>Apakah saya harus punya masalah besar dulu baru boleh datang ke BK?</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            Tidak sama sekali. Layanan BK bukan hanya untuk kondisi darurat&mdash;kamu boleh datang untuk sekadar berdiskusi soal rencana karir, mengatur jadwal kuliah, atau ingin didengarkan saat merasa jenuh.
+                        </p>
+                    </details>
+
+                    <details class="bg-white border border-line rounded-2xl p-5">
+                        <summary class="font-bold text-sm sm:text-base text-ink-900 cursor-pointer flex items-center justify-between gap-4">
+                            <span>Berapa biaya layanan konseling ini?</span>
+                            <span class="faq-icon text-terracotta text-lg font-normal inline-block transition-transform">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-ink-700 leading-relaxed">
+                            Seluruh layanan Bimbingan Konseling disediakan secara gratis sebagai bentuk dukungan kesehatan mental dan akademik bagi seluruh mahasiswa Universitas Indraprasta PGRI.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-forest-900 text-sage-muted pt-14 pb-8">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+                <div class="md:col-span-5">
+                    <strong class="block font-serif text-lg text-canvas mb-2.5">Ruang BK &mdash; Universitas Indraprasta PGRI</strong>
+                    <p class="text-sm leading-relaxed max-w-sm">
+                        Wadah pendampingan konseling yang hangat, profesional, dan rahasia untuk mendukung kesehatan mental serta perkembangan akademik mahasiswa.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-sm font-bold text-canvas mb-3">Lokasi &amp; Kontak</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Kampus Universitas Indraprasta PGRI, Gedung Layanan Mahasiswa Lt. 2 &mdash; Ruang BK, Jakarta Timur</li>
+                        <li>WhatsApp Layanan BK: <a href="https://wa.me/628561035910" target="_blank" rel="noopener noreferrer" class="text-canvas hover:text-sand-gold underline transition-colors">0856-1035-910</a></li>
+                        <li>Email: <a href="mailto:ruangbk@unindra.ac.id" class="text-canvas hover:text-sand-gold underline transition-colors">ruangbk@unindra.ac.id</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-sm font-bold text-canvas mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#cek-perasaan" class="hover:text-sand-gold transition-colors">Cek Kondisi</a></li>
+                        <li><a href="#layanan" class="hover:text-sand-gold transition-colors">Layanan BK</a></li>
+                        <li><a href="#reservasi" class="hover:text-sand-gold transition-colors">Jadwal &amp; Janji Temu</a></li>
+                        <li><a href="materi.html" class="hover:text-sand-gold transition-colors">Materi BK</a></li>
+                        <li><a href="tentang-kami.html" class="hover:text-sand-gold transition-colors">Tentang Kami</a></li>
+                        <li><a href="#faq" class="hover:text-sand-gold transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-xs text-sage-muted">
+                <p>&copy; 2026 Layanan Bimbingan Konseling &mdash; Universitas Indraprasta PGRI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL KEMBALI KE ATAS -->
+    <button type="button" id="back-to-top" aria-label="Kembali ke atas" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-forest-800 hover:bg-forest-900 text-canvas shadow-soft flex items-center justify-center cursor-pointer transition-all opacity-0 pointer-events-none">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- MODAL ARTIKEL -->
+    <div id="article-modal" class="modal-backdrop fixed inset-0 z-50 bg-forest-900/55 backdrop-blur-sm flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+        <div class="modal-card bg-canvas border border-line rounded-3xl max-w-xl w-full max-h-85vh overflow-y-auto p-7 shadow-soft">
+            <div class="flex items-center justify-between gap-4 mb-4">
+                <span id="modal-category" class="px-3 py-1 rounded-full bg-sage-soft text-forest-800 text-xs font-bold">Kategori</span>
+                <button type="button" id="modal-close" class="w-8 h-8 rounded-full border border-line-strong bg-white text-ink-700 text-lg leading-none flex items-center justify-center cursor-pointer" aria-label="Tutup bacaan">&times;</button>
+            </div>
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-ink-900 leading-snug mb-4"></h3>
+            <div id="modal-body" class="space-y-3 text-sm text-ink-700 leading-relaxed"></div>
+            <div class="mt-6 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-ink-500">Butuh pendampingan lebih lanjut soal topik ini?</span>
+                <button type="button" id="modal-book-btn" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold cursor-pointer transition-colors">
+                    Jadwalkan Konseling &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="search.js"></script>
+    <script src="motion.js"></script>
+</body>
+</html>
